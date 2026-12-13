@@ -59,7 +59,7 @@ def test_lambdas_use_docker_image_by_digest():
         assert collector["packageType"] == "Image" and processor["packageType"] == "Image"
         assert processor["imageConfig"]["commands"] == ["processor.handler"]
         assert collector["timeout"] == 120 and processor["timeout"] == 300
-        assert collector["reservedConcurrentExecutions"] == 1
+        assert "reservedConcurrentExecutions" not in collector
 
     return pulumi.Output.all(infra.image_uri, infra.collector.arn, infra.processor.arn).apply(check)
 

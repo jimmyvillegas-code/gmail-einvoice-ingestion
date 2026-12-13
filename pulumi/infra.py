@@ -15,9 +15,8 @@ schedule_enabled = config.get_bool("scheduleEnabled") or False
 schedule_rate = config.get("scheduleRate") or "rate(5 minutes)"
 alert_email = config.get("alertEmail")
 lab_role_arn = config.get("labRoleArn")
-collector_concurrency = config.get_int("collectorReservedConcurrency")
-if collector_concurrency is None:
-    collector_concurrency = 1
+collector_concurrency = config.get_int("collectorReservedConcurrency") or 0
+docker_builder = config.get("dockerBuilder") or "desktop-linux"
 app_dir = config.get("appDir") or os.path.join(os.path.dirname(__file__), "..", "app")
 
 account_id = aws.get_caller_identity_output().account_id
@@ -141,6 +140,8 @@ image = docker_build.Image(
     "image",
     context=docker_build.BuildContextArgs(location=app_dir),
     platforms=[docker_build.Platform.LINUX_AMD64],
+    exec_=True,
+    builder=docker_build.BuilderConfigArgs(name=docker_builder),
     push=True,
     tags=[repo.repository_url.apply(lambda url: f"{url}:latest")],
     registries=[

@@ -4,3 +4,4 @@ config:
   gmail-invoices:mailboxId: invoices
   gmail-invoices:scheduleEnabled: "false"
   gmail-invoices:scheduleRate: rate(5 minutes)
+encryptionsalt: v1:6mGi55lf60I=:v1:iNtpVHEWFFU8LUbZ:x/NieS5GkDpdRlJiYceTKTunzZm4mA==

@@ -7,6 +7,26 @@ prototipo/
 └── terraform/    # Infraestructura como código con Terraform (pendiente)
 ```
 
+## Comandos (Makefile)
+
+Desde `prototipo/`, `make` muestra todos los comandos. Los principales:
+
+| Comando | Qué hace |
+|---|---|
+| `make install` | Crea el entorno de Pulumi e instala los hooks de pre-commit |
+| `make lint` / `make format` | Corre todos los hooks / formatea con isort y black |
+| `make test` / `make typecheck` | Pruebas y mypy `strict` dentro de la imagen de las Lambda |
+| `make test-emulator` | Pruebas contra el AWS Emulator local (exportar antes sus variables `AWS_*`) |
+| `make test-pulumi` | Pruebas de la infraestructura con *mocks*, sin cuenta de AWS |
+| `make check` | Todo lo anterior: lo que debe pasar antes de subir |
+| `make aws-whoami` | Muestra la cuenta de AWS en uso (se ejecuta antes de `preview` y `up`) |
+| `make pulumi-login` / `make stack-init` | Backend local de Pulumi y creación del stack (`STACK=dev` por defecto) |
+| `make preview` / `make up` / `make destroy` | Plan, despliegue y eliminación de la infraestructura |
+| `make outputs` | Salidas del stack (bucket, colas, tabla, funciones) |
+| `make gmail-secret` | Carga las credenciales OAuth desde `gmail-credentials.json` (ignorado por Git) a Secrets Manager |
+| `make schedule-on` / `make schedule-off` | Activa o detiene la ejecución del Collector cada 5 minutos |
+| `make logs-collector` / `make logs-processor` | Sigue los logs de cada Lambda en CloudWatch |
+
 ## app/ — DDD y arquitectura hexagonal
 
 ```

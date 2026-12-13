@@ -13,7 +13,7 @@ El código de las Lambda y el `Dockerfile` están en `../app`, compartidos con l
 | Amazon DynamoDB | Tabla `pk` (String), bajo demanda, con recuperación a un punto en el tiempo |
 | AWS Secrets Manager | Secreto vacío para las credenciales OAuth de Gmail |
 | Amazon ECR + Docker | Construye la imagen de `../app` para `linux/amd64` y la publica en ECR |
-| AWS Lambda | `collector` (512 MB, 120 s, concurrencia 1) y `processor` (2.048 MB, 300 s, `processor.handler`), desplegadas por digest |
+| AWS Lambda | `collector` (512 MB, 120 s) y `processor` (2.048 MB, 300 s, `processor.handler`), desplegadas por digest |
 | Event source mapping | SQS → Processor, lote 1, `ReportBatchItemFailures`, máximo 5 en paralelo |
 | EventBridge Scheduler | Invoca el Collector cada 5 minutos (zona horaria America/Bogota); inicia **deshabilitado** |
 | IAM | Un rol por función con mínimo privilegio, y un rol para el Scheduler |
@@ -60,14 +60,32 @@ pulumi config set alertEmail correo@ejemplo.com     # recibir las alarmas por co
 pulumi config set scheduleRate "rate(15 minutes)"   # cambiar la frecuencia
 ```
 
+### Builder de Docker
+
+La imagen se construye con el builder `desktop-linux` de Docker Desktop (modo *exec*). Así la imagen sale con un solo
+manifiesto, sin atestaciones de procedencia, que es el formato que acepta Lambda; además, ese builder ejecuta
+`linux/amd64` en Mac con Apple Silicon. En Linux sin Docker Desktop se usa el builder `default`:
+
+```bash
+pulumi config set dockerBuilder default
+```
+
+### Concurrencia reservada
+
+Las cuentas nuevas tienen un límite de 10 ejecuciones concurrentes de Lambda y AWS exige dejar 10 sin reservar, así que
+por defecto no se reserva concurrencia. El Collector no se solapa consigo mismo porque su tiempo máximo (120 s) es menor
+que la frecuencia del Scheduler (5 min). En una cuenta con más límite se puede reservar:
+
+```bash
+pulumi config set collectorReservedConcurrency 1
+```
+
 ### AWS Academy (Learner Lab)
 
-El Learner Lab no permite crear roles IAM. Se reutiliza el rol `LabRole` y se desactiva la concurrencia reservada,
-porque el límite de concurrencia de la cuenta es bajo:
+El Learner Lab no permite crear roles IAM. Se reutiliza el rol `LabRole`:
 
 ```bash
 pulumi config set labRoleArn arn:aws:iam::<cuenta>:role/LabRole
-pulumi config set collectorReservedConcurrency 0
 ```
 
 ## Pruebas (sin cuenta de AWS)

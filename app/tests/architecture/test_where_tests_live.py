@@ -3,11 +3,16 @@
 from tests.architecture.source_tree import APP_ROOT, PACKAGE_ROOT, TESTS_ROOT
 
 SUPPORT_FOLDERS = {"architecture", "emulator", "support"}
+ENVIRONMENT_FOLDERS = {".venv", "venv"}
 
 
 class TestWhereTestsLive:
     def test_no_tests_outside_the_tests_tree(self) -> None:
-        stray = [path for path in APP_ROOT.rglob("test_*.py") if TESTS_ROOT not in path.parents]
+        stray = [
+            path
+            for path in APP_ROOT.rglob("test_*.py")
+            if TESTS_ROOT not in path.parents and not ENVIRONMENT_FOLDERS & set(path.relative_to(APP_ROOT).parts)
+        ]
         assert stray == []
 
     def test_every_test_folder_mirrors_a_source_folder(self) -> None:
