@@ -5,3 +5,4 @@ __pycache__/
 pulumi/venv/
 gmail-credentials*.json
 app/.venv/
+client_secret*.json

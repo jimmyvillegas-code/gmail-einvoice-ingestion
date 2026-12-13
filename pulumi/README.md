@@ -55,7 +55,11 @@ pulumi up
 
 ### Configuración opcional
 
+Por defecto el Collector solo descarga correos con adjuntos ZIP o XML (como llegan las facturas de la DIAN) de los últimos 7 días en la primera sincronización.
+
 ```bash
+pulumi config set gmailQuery "has:attachment (filename:zip OR filename:xml)"
+pulumi config set initialLookbackDays 7
 pulumi config set alertEmail correo@ejemplo.com     # recibir las alarmas por correo
 pulumi config set scheduleRate "rate(15 minutes)"   # cambiar la frecuencia
 ```

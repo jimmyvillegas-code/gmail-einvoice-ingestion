@@ -4,3 +4,4 @@ tests/
 .pytest_cache/
 .mypy_cache/
 pyproject.toml
+.venv/

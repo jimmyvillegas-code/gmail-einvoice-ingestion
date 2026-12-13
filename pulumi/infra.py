@@ -11,6 +11,8 @@ stack = pulumi.get_stack()
 prefix = config.get("prefix") or "gmail-invoices"
 name = f"{prefix}-{stack}"
 mailbox_id = config.get("mailboxId") or "invoices"
+gmail_query = config.get("gmailQuery") or "has:attachment (filename:zip OR filename:xml)"
+lookback_days = config.get_int("initialLookbackDays") or 7
 schedule_enabled = config.get_bool("scheduleEnabled") or False
 schedule_rate = config.get("scheduleRate") or "rate(5 minutes)"
 alert_email = config.get("alertEmail")
@@ -247,7 +249,12 @@ collector = lambda_function(
     memory=512,
     timeout=120,
     reserved=collector_concurrency,
-    env={"MAILBOX_ID": mailbox_id, "GMAIL_SECRET_ID": gmail_secret.name},
+    env={
+        "MAILBOX_ID": mailbox_id,
+        "GMAIL_SECRET_ID": gmail_secret.name,
+        "GMAIL_QUERY": gmail_query,
+        "INITIAL_LOOKBACK_DAYS": str(lookback_days),
+    },
 )
 
 processor = lambda_function("processor", processor_role_arn, memory=2_048, timeout=300, command=["processor.handler"])

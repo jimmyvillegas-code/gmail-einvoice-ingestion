@@ -3,6 +3,7 @@ IMAGE ?= invoice-ingestion:dev
 PLATFORM ?= linux/amd64
 PYTHON ?= python3
 GMAIL_CREDENTIALS_FILE ?= gmail-credentials.json
+GOOGLE_CLIENT_SECRETS ?= client_secret.json
 PULUMI_CONFIG_PASSPHRASE ?=
 export PULUMI_CONFIG_PASSPHRASE
 
@@ -13,7 +14,7 @@ DOCKER_RUN = docker run --rm --platform $(PLATFORM) -v "$$PWD:/work" -w /work --
 .DEFAULT_GOAL := help
 .PHONY: help install hooks lint format build test test-emulator typecheck test-pulumi check \
 	aws-whoami pulumi-login stack-init preview up outputs gmail-secret schedule-on schedule-off \
-	smoke-test invoke-collector logs-collector logs-processor destroy clean
+	gmail-token smoke-test invoke-collector logs-collector logs-processor destroy clean
 
 help: ## Show the available commands
 	@grep -E '^[a-zA-Z_-]+:.*## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*## "}; {printf "  \033[36m%-16s\033[0m %s\n", $$1, $$2}'
@@ -72,6 +73,10 @@ up: aws-whoami ## Build the image and deploy the infrastructure
 
 outputs: ## Show the stack outputs (bucket, queues, table, functions)
 	$(OUTPUT)
+
+gmail-token: app/.venv ## Authorize Gmail (read-only) in the browser and write GMAIL_CREDENTIALS_FILE
+	app/.venv/bin/pip install -q google-auth-oauthlib
+	app/.venv/bin/python scripts/gmail_token.py --client-secrets $(GOOGLE_CLIENT_SECRETS) --output $(GMAIL_CREDENTIALS_FILE)
 
 gmail-secret: ## Load the Gmail OAuth credentials from GMAIL_CREDENTIALS_FILE into Secrets Manager
 	aws secretsmanager put-secret-value \

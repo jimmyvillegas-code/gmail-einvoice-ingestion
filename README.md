@@ -23,7 +23,10 @@ Desde `prototipo/`, `make` muestra todos los comandos. Los principales:
 | `make pulumi-login` / `make stack-init` | Backend local de Pulumi y creación del stack (`STACK=dev` por defecto) |
 | `make preview` / `make up` / `make destroy` | Plan, despliegue y eliminación de la infraestructura |
 | `make outputs` | Salidas del stack (bucket, colas, tabla, funciones) |
+| `make gmail-token` | Autoriza Gmail en el navegador (solo lectura) y genera `gmail-credentials.json` a partir de `client_secret.json`; ambos ignorados por Git |
 | `make gmail-secret` | Carga las credenciales OAuth desde `gmail-credentials.json` (ignorado por Git) a Secrets Manager |
+| `make smoke-test` | Sube un correo de prueba y verifica S3, DynamoDB, duplicados y la DLQ de punta a punta |
+| `make invoke-collector` | Ejecuta el Collector una vez y muestra cuántos correos guardó |
 | `make schedule-on` / `make schedule-off` | Activa o detiene la ejecución del Collector cada 5 minutos |
 | `make logs-collector` / `make logs-processor` | Sigue los logs de cada Lambda en CloudWatch |
 
