@@ -1,0 +1,5 @@
+boto3==1.43.127
+google-api-python-client==2.202.0
+google-auth==2.63.1
+defusedxml==0.7.1
+libarchive-c==5.3

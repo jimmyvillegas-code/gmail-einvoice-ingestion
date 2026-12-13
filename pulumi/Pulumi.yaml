@@ -1,0 +1,7 @@
+name: gmail-invoices
+description: Serverless processing of electronic invoices received by Gmail (AWS + Docker)
+runtime:
+  name: python
+  options:
+    toolchain: pip
+    virtualenv: venv

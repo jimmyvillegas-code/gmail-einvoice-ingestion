@@ -1,0 +1,6 @@
+config:
+  aws:region: us-east-1
+  gmail-invoices:prefix: gmail-invoices
+  gmail-invoices:mailboxId: invoices
+  gmail-invoices:scheduleEnabled: "false"
+  gmail-invoices:scheduleRate: rate(5 minutes)

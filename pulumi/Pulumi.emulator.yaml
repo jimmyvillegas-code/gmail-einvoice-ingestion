@@ -1,0 +1,7 @@
+encryptionsalt: v1:mG/M0B2Nok4=:v1:wu4q5Oem4GDNDosz:MesE3lo+1xHCYlZoNQbUbYvekv/vWw==
+config:
+  aws:region: us-east-1
+  aws:skipCredentialsValidation: "true"
+  aws:skipRequestingAccountId: "true"
+  aws:skipMetadataApiCheck: "true"
+  aws:s3UsePathStyle: "true"
