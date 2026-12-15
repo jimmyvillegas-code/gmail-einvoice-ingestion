@@ -1,0 +1,106 @@
+digraph infra {
+rankdir=LR; fontname=Helvetica; nodesep=0.25; ranksep=0.9;
+node [shape=box, style="rounded,filled", fontname=Helvetica, fontsize=10, fontcolor=white];
+subgraph "cluster_cloudwatch" { label="CLOUDWATCH"; style=rounded; color="#E7157B";
+"urn:pulumi:dev::gmail-invoices::aws:cloudwatch/logGroup:LogGroup::processor-logs" [label="processor-logs\n(LogGroup)", fillcolor="#E7157B"];
+"urn:pulumi:dev::gmail-invoices::aws:cloudwatch/logGroup:LogGroup::collector-logs" [label="collector-logs\n(LogGroup)", fillcolor="#E7157B"];
+"urn:pulumi:dev::gmail-invoices::aws:cloudwatch/metricAlarm:MetricAlarm::dlq-messages" [label="dlq-messages\n(MetricAlarm)", fillcolor="#E7157B"];
+"urn:pulumi:dev::gmail-invoices::aws:cloudwatch/metricAlarm:MetricAlarm::queue-age" [label="queue-age\n(MetricAlarm)", fillcolor="#E7157B"];
+"urn:pulumi:dev::gmail-invoices::aws:cloudwatch/metricAlarm:MetricAlarm::processor-errors" [label="processor-errors\n(MetricAlarm)", fillcolor="#E7157B"];
+"urn:pulumi:dev::gmail-invoices::aws:cloudwatch/metricAlarm:MetricAlarm::collector-errors" [label="collector-errors\n(MetricAlarm)", fillcolor="#E7157B"];
+}
+subgraph "cluster_dynamodb" { label="DYNAMODB"; style=rounded; color="#C925D1";
+"urn:pulumi:dev::gmail-invoices::aws:dynamodb/table:Table::table" [label="table\n(Table)", fillcolor="#C925D1"];
+}
+subgraph "cluster_ecr" { label="ECR"; style=rounded; color="#ED7100";
+"urn:pulumi:dev::gmail-invoices::aws:ecr/repository:Repository::repo" [label="repo\n(Repository)", fillcolor="#ED7100"];
+"urn:pulumi:dev::gmail-invoices::aws:ecr/lifecyclePolicy:LifecyclePolicy::repo-lifecycle" [label="repo-lifecycle\n(LifecyclePolicy)", fillcolor="#ED7100"];
+}
+subgraph "cluster_iam" { label="IAM"; style=rounded; color="#DD344C";
+"urn:pulumi:dev::gmail-invoices::aws:iam/role:Role::collector-role" [label="collector-role\n(Role)", fillcolor="#DD344C"];
+"urn:pulumi:dev::gmail-invoices::aws:iam/role:Role::processor-role" [label="processor-role\n(Role)", fillcolor="#DD344C"];
+"urn:pulumi:dev::gmail-invoices::aws:iam/role:Role::scheduler-role" [label="scheduler-role\n(Role)", fillcolor="#DD344C"];
+"urn:pulumi:dev::gmail-invoices::aws:iam/rolePolicyAttachment:RolePolicyAttachment::collector-role-logs" [label="collector-role-logs\n(RolePolicyAttachment)", fillcolor="#DD344C"];
+"urn:pulumi:dev::gmail-invoices::aws:iam/rolePolicy:RolePolicy::collector-role-policy" [label="collector-role-policy\n(RolePolicy)", fillcolor="#DD344C"];
+"urn:pulumi:dev::gmail-invoices::aws:iam/rolePolicyAttachment:RolePolicyAttachment::processor-role-logs" [label="processor-role-logs\n(RolePolicyAttachment)", fillcolor="#DD344C"];
+"urn:pulumi:dev::gmail-invoices::aws:iam/rolePolicy:RolePolicy::processor-role-policy" [label="processor-role-policy\n(RolePolicy)", fillcolor="#DD344C"];
+"urn:pulumi:dev::gmail-invoices::aws:iam/rolePolicy:RolePolicy::scheduler-policy" [label="scheduler-policy\n(RolePolicy)", fillcolor="#DD344C"];
+}
+subgraph "cluster_index" { label="Docker image"; style=rounded; color="#2496ED";
+"urn:pulumi:dev::gmail-invoices::docker-build:index:Image::image" [label="image\n(Image)", fillcolor="#2496ED"];
+}
+subgraph "cluster_lambda" { label="LAMBDA"; style=rounded; color="#ED7100";
+"urn:pulumi:dev::gmail-invoices::aws:lambda/function:Function::processor" [label="processor\n(Function)", fillcolor="#ED7100"];
+"urn:pulumi:dev::gmail-invoices::aws:lambda/eventSourceMapping:EventSourceMapping::processor-sqs" [label="processor-sqs\n(EventSourceMapping)", fillcolor="#ED7100"];
+"urn:pulumi:dev::gmail-invoices::aws:lambda/function:Function::collector" [label="collector\n(Function)", fillcolor="#ED7100"];
+}
+subgraph "cluster_s3" { label="S3"; style=rounded; color="#7AA116";
+"urn:pulumi:dev::gmail-invoices::aws:s3/bucket:Bucket::bucket" [label="bucket\n(Bucket)", fillcolor="#7AA116"];
+"urn:pulumi:dev::gmail-invoices::aws:s3/bucketPublicAccessBlock:BucketPublicAccessBlock::bucket-public-access" [label="bucket-public-access\n(BucketPublicAccessBlock)", fillcolor="#7AA116"];
+"urn:pulumi:dev::gmail-invoices::aws:s3/bucketVersioning:BucketVersioning::bucket-versioning" [label="bucket-versioning\n(BucketVersioning)", fillcolor="#7AA116"];
+"urn:pulumi:dev::gmail-invoices::aws:s3/bucketServerSideEncryptionConfiguration:BucketServerSideEncryptionConfiguration::bucket-encryption" [label="bucket-encryption\n(BucketServerSideEncryptionConfiguration)", fillcolor="#7AA116"];
+"urn:pulumi:dev::gmail-invoices::aws:s3/bucketNotification:BucketNotification::bucket-notification" [label="bucket-notification\n(BucketNotification)", fillcolor="#7AA116"];
+}
+subgraph "cluster_scheduler" { label="SCHEDULER"; style=rounded; color="#E7157B";
+"urn:pulumi:dev::gmail-invoices::aws:scheduler/schedule:Schedule::collector-schedule" [label="collector-schedule\n(Schedule)", fillcolor="#E7157B"];
+}
+subgraph "cluster_secretsmanager" { label="SECRETSMANAGER"; style=rounded; color="#DD344C";
+"urn:pulumi:dev::gmail-invoices::aws:secretsmanager/secret:Secret::gmail-secret" [label="gmail-secret\n(Secret)", fillcolor="#DD344C"];
+}
+subgraph "cluster_sns" { label="SNS"; style=rounded; color="#E7157B";
+"urn:pulumi:dev::gmail-invoices::aws:sns/topic:Topic::alerts" [label="alerts\n(Topic)", fillcolor="#E7157B"];
+}
+subgraph "cluster_sqs" { label="SQS"; style=rounded; color="#E7157B";
+"urn:pulumi:dev::gmail-invoices::aws:sqs/queue:Queue::dlq" [label="dlq\n(Queue)", fillcolor="#E7157B"];
+"urn:pulumi:dev::gmail-invoices::aws:sqs/queue:Queue::queue" [label="queue\n(Queue)", fillcolor="#E7157B"];
+"urn:pulumi:dev::gmail-invoices::aws:sqs/queuePolicy:QueuePolicy::queue-policy" [label="queue-policy\n(QueuePolicy)", fillcolor="#E7157B"];
+}
+"urn:pulumi:dev::gmail-invoices::aws:iam/role:Role::collector-role" -> "urn:pulumi:dev::gmail-invoices::aws:iam/rolePolicyAttachment:RolePolicyAttachment::collector-role-logs" [color="#777777"];
+"urn:pulumi:dev::gmail-invoices::aws:s3/bucket:Bucket::bucket" -> "urn:pulumi:dev::gmail-invoices::aws:s3/bucketPublicAccessBlock:BucketPublicAccessBlock::bucket-public-access" [color="#777777"];
+"urn:pulumi:dev::gmail-invoices::aws:s3/bucket:Bucket::bucket" -> "urn:pulumi:dev::gmail-invoices::aws:s3/bucketVersioning:BucketVersioning::bucket-versioning" [color="#777777"];
+"urn:pulumi:dev::gmail-invoices::aws:s3/bucket:Bucket::bucket" -> "urn:pulumi:dev::gmail-invoices::aws:s3/bucketServerSideEncryptionConfiguration:BucketServerSideEncryptionConfiguration::bucket-encryption" [color="#777777"];
+"urn:pulumi:dev::gmail-invoices::aws:dynamodb/table:Table::table" -> "urn:pulumi:dev::gmail-invoices::aws:iam/rolePolicy:RolePolicy::collector-role-policy" [color="#777777"];
+"urn:pulumi:dev::gmail-invoices::aws:iam/role:Role::collector-role" -> "urn:pulumi:dev::gmail-invoices::aws:iam/rolePolicy:RolePolicy::collector-role-policy" [color="#777777"];
+"urn:pulumi:dev::gmail-invoices::aws:s3/bucket:Bucket::bucket" -> "urn:pulumi:dev::gmail-invoices::aws:iam/rolePolicy:RolePolicy::collector-role-policy" [color="#777777"];
+"urn:pulumi:dev::gmail-invoices::aws:secretsmanager/secret:Secret::gmail-secret" -> "urn:pulumi:dev::gmail-invoices::aws:iam/rolePolicy:RolePolicy::collector-role-policy" [color="#777777"];
+"urn:pulumi:dev::gmail-invoices::aws:sqs/queue:Queue::dlq" -> "urn:pulumi:dev::gmail-invoices::aws:sqs/queue:Queue::queue" [color="#777777"];
+"urn:pulumi:dev::gmail-invoices::aws:ecr/repository:Repository::repo" -> "urn:pulumi:dev::gmail-invoices::aws:ecr/lifecyclePolicy:LifecyclePolicy::repo-lifecycle" [color="#777777"];
+"urn:pulumi:dev::gmail-invoices::aws:iam/role:Role::processor-role" -> "urn:pulumi:dev::gmail-invoices::aws:iam/rolePolicyAttachment:RolePolicyAttachment::processor-role-logs" [color="#777777"];
+"urn:pulumi:dev::gmail-invoices::aws:sns/topic:Topic::alerts" -> "urn:pulumi:dev::gmail-invoices::aws:cloudwatch/metricAlarm:MetricAlarm::dlq-messages" [color="#777777"];
+"urn:pulumi:dev::gmail-invoices::aws:sqs/queue:Queue::dlq" -> "urn:pulumi:dev::gmail-invoices::aws:cloudwatch/metricAlarm:MetricAlarm::dlq-messages" [color="#777777"];
+"urn:pulumi:dev::gmail-invoices::aws:sns/topic:Topic::alerts" -> "urn:pulumi:dev::gmail-invoices::aws:cloudwatch/metricAlarm:MetricAlarm::queue-age" [color="#777777"];
+"urn:pulumi:dev::gmail-invoices::aws:sqs/queue:Queue::queue" -> "urn:pulumi:dev::gmail-invoices::aws:cloudwatch/metricAlarm:MetricAlarm::queue-age" [color="#777777"];
+"urn:pulumi:dev::gmail-invoices::aws:s3/bucket:Bucket::bucket" -> "urn:pulumi:dev::gmail-invoices::aws:sqs/queuePolicy:QueuePolicy::queue-policy" [color="#777777"];
+"urn:pulumi:dev::gmail-invoices::aws:sqs/queue:Queue::queue" -> "urn:pulumi:dev::gmail-invoices::aws:sqs/queuePolicy:QueuePolicy::queue-policy" [color="#777777"];
+"urn:pulumi:dev::gmail-invoices::aws:dynamodb/table:Table::table" -> "urn:pulumi:dev::gmail-invoices::aws:iam/rolePolicy:RolePolicy::processor-role-policy" [color="#777777"];
+"urn:pulumi:dev::gmail-invoices::aws:iam/role:Role::processor-role" -> "urn:pulumi:dev::gmail-invoices::aws:iam/rolePolicy:RolePolicy::processor-role-policy" [color="#777777"];
+"urn:pulumi:dev::gmail-invoices::aws:s3/bucket:Bucket::bucket" -> "urn:pulumi:dev::gmail-invoices::aws:iam/rolePolicy:RolePolicy::processor-role-policy" [color="#777777"];
+"urn:pulumi:dev::gmail-invoices::aws:sqs/queue:Queue::queue" -> "urn:pulumi:dev::gmail-invoices::aws:iam/rolePolicy:RolePolicy::processor-role-policy" [color="#777777"];
+"urn:pulumi:dev::gmail-invoices::aws:s3/bucket:Bucket::bucket" -> "urn:pulumi:dev::gmail-invoices::aws:s3/bucketNotification:BucketNotification::bucket-notification" [color="#777777"];
+"urn:pulumi:dev::gmail-invoices::aws:sqs/queue:Queue::queue" -> "urn:pulumi:dev::gmail-invoices::aws:s3/bucketNotification:BucketNotification::bucket-notification" [color="#777777"];
+"urn:pulumi:dev::gmail-invoices::aws:sqs/queuePolicy:QueuePolicy::queue-policy" -> "urn:pulumi:dev::gmail-invoices::aws:s3/bucketNotification:BucketNotification::bucket-notification" [color="#777777"];
+"urn:pulumi:dev::gmail-invoices::aws:ecr/repository:Repository::repo" -> "urn:pulumi:dev::gmail-invoices::docker-build:index:Image::image" [color="#777777"];
+"urn:pulumi:dev::gmail-invoices::aws:cloudwatch/logGroup:LogGroup::processor-logs" -> "urn:pulumi:dev::gmail-invoices::aws:lambda/function:Function::processor" [color="#777777"];
+"urn:pulumi:dev::gmail-invoices::aws:dynamodb/table:Table::table" -> "urn:pulumi:dev::gmail-invoices::aws:lambda/function:Function::processor" [color="#777777"];
+"urn:pulumi:dev::gmail-invoices::aws:ecr/repository:Repository::repo" -> "urn:pulumi:dev::gmail-invoices::aws:lambda/function:Function::processor" [color="#777777"];
+"urn:pulumi:dev::gmail-invoices::aws:iam/role:Role::processor-role" -> "urn:pulumi:dev::gmail-invoices::aws:lambda/function:Function::processor" [color="#777777"];
+"urn:pulumi:dev::gmail-invoices::aws:s3/bucket:Bucket::bucket" -> "urn:pulumi:dev::gmail-invoices::aws:lambda/function:Function::processor" [color="#777777"];
+"urn:pulumi:dev::gmail-invoices::docker-build:index:Image::image" -> "urn:pulumi:dev::gmail-invoices::aws:lambda/function:Function::processor" [color="#777777"];
+"urn:pulumi:dev::gmail-invoices::aws:lambda/function:Function::processor" -> "urn:pulumi:dev::gmail-invoices::aws:cloudwatch/metricAlarm:MetricAlarm::processor-errors" [color="#777777"];
+"urn:pulumi:dev::gmail-invoices::aws:sns/topic:Topic::alerts" -> "urn:pulumi:dev::gmail-invoices::aws:cloudwatch/metricAlarm:MetricAlarm::processor-errors" [color="#777777"];
+"urn:pulumi:dev::gmail-invoices::aws:lambda/function:Function::processor" -> "urn:pulumi:dev::gmail-invoices::aws:lambda/eventSourceMapping:EventSourceMapping::processor-sqs" [color="#777777"];
+"urn:pulumi:dev::gmail-invoices::aws:sqs/queue:Queue::queue" -> "urn:pulumi:dev::gmail-invoices::aws:lambda/eventSourceMapping:EventSourceMapping::processor-sqs" [color="#777777"];
+"urn:pulumi:dev::gmail-invoices::aws:cloudwatch/logGroup:LogGroup::collector-logs" -> "urn:pulumi:dev::gmail-invoices::aws:lambda/function:Function::collector" [color="#777777"];
+"urn:pulumi:dev::gmail-invoices::aws:dynamodb/table:Table::table" -> "urn:pulumi:dev::gmail-invoices::aws:lambda/function:Function::collector" [color="#777777"];
+"urn:pulumi:dev::gmail-invoices::aws:ecr/repository:Repository::repo" -> "urn:pulumi:dev::gmail-invoices::aws:lambda/function:Function::collector" [color="#777777"];
+"urn:pulumi:dev::gmail-invoices::aws:iam/role:Role::collector-role" -> "urn:pulumi:dev::gmail-invoices::aws:lambda/function:Function::collector" [color="#777777"];
+"urn:pulumi:dev::gmail-invoices::aws:s3/bucket:Bucket::bucket" -> "urn:pulumi:dev::gmail-invoices::aws:lambda/function:Function::collector" [color="#777777"];
+"urn:pulumi:dev::gmail-invoices::aws:secretsmanager/secret:Secret::gmail-secret" -> "urn:pulumi:dev::gmail-invoices::aws:lambda/function:Function::collector" [color="#777777"];
+"urn:pulumi:dev::gmail-invoices::docker-build:index:Image::image" -> "urn:pulumi:dev::gmail-invoices::aws:lambda/function:Function::collector" [color="#777777"];
+"urn:pulumi:dev::gmail-invoices::aws:lambda/function:Function::collector" -> "urn:pulumi:dev::gmail-invoices::aws:cloudwatch/metricAlarm:MetricAlarm::collector-errors" [color="#777777"];
+"urn:pulumi:dev::gmail-invoices::aws:sns/topic:Topic::alerts" -> "urn:pulumi:dev::gmail-invoices::aws:cloudwatch/metricAlarm:MetricAlarm::collector-errors" [color="#777777"];
+"urn:pulumi:dev::gmail-invoices::aws:iam/role:Role::scheduler-role" -> "urn:pulumi:dev::gmail-invoices::aws:scheduler/schedule:Schedule::collector-schedule" [color="#777777"];
+"urn:pulumi:dev::gmail-invoices::aws:lambda/function:Function::collector" -> "urn:pulumi:dev::gmail-invoices::aws:scheduler/schedule:Schedule::collector-schedule" [color="#777777"];
+"urn:pulumi:dev::gmail-invoices::aws:iam/role:Role::scheduler-role" -> "urn:pulumi:dev::gmail-invoices::aws:iam/rolePolicy:RolePolicy::scheduler-policy" [color="#777777"];
+"urn:pulumi:dev::gmail-invoices::aws:lambda/function:Function::collector" -> "urn:pulumi:dev::gmail-invoices::aws:iam/rolePolicy:RolePolicy::scheduler-policy" [color="#777777"];
+}

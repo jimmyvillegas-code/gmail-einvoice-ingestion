@@ -14,7 +14,7 @@ DOCKER_RUN = docker run --rm --platform $(PLATFORM) -v "$$PWD:/work" -w /work --
 .DEFAULT_GOAL := help
 .PHONY: help install hooks lint format build test test-emulator typecheck test-pulumi check \
 	aws-whoami pulumi-login stack-init preview up outputs gmail-secret schedule-on schedule-off \
-	gmail-token smoke-test invoke-collector logs-collector logs-processor destroy clean
+	diagrams gmail-token smoke-test invoke-collector logs-collector logs-processor destroy clean
 
 help: ## Show the available commands
 	@grep -E '^[a-zA-Z_-]+:.*## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*## "}; {printf "  \033[36m%-16s\033[0m %s\n", $$1, $$2}'
@@ -89,6 +89,16 @@ smoke-test: app/.venv ## Upload a sample invoice e-mail and verify S3, DynamoDB 
 		--table "$$($(OUTPUT) table_name)" \
 		--dlq-url "$$($(OUTPUT) dlq_url)"
 
+demo: app/.venv ## Live demo: read Gmail, follow the processor and list the invoices (new ones marked with *)
+	app/.venv/bin/python scripts/demo.py \
+		--collector "$$($(OUTPUT) collector_function)" \
+		--processor "$$($(OUTPUT) processor_function)" \
+		--table "$$($(OUTPUT) table_name)"
+
+invoices: ## List the invoices registered in DynamoDB (excluding smoke tests)
+	aws dynamodb execute-statement --output table --query 'Items[].{Type:doc_type.S,Number:number.S,Date:issue_date.S,NIT:supplier_nit.S,Total:payable_amount.S}' \
+		--statement "SELECT doc_type, \"number\", issue_date, supplier_nit, payable_amount FROM \"$$($(OUTPUT) table_name)\" WHERE begins_with(pk, 'DOC#') AND NOT begins_with(\"uuid\", 'smoke-')"
+
 invoke-collector: ## Run the Gmail collector once and print its result
 	aws lambda invoke --function-name "$$($(OUTPUT) collector_function)" \
 		--cli-binary-format raw-in-base64-out --payload '{}' /dev/stdout
@@ -109,6 +119,9 @@ logs-processor: ## Follow the processor Lambda logs
 
 destroy: ## Delete every AWS resource of the stack
 	$(PULUMI) destroy
+
+diagrams: ## Generate the code-layer and deployed-infrastructure diagrams in docs/diagrams
+	$(PYTHON) scripts/diagrams.py --stack $(STACK)
 
 clean: ## Remove Python caches
 	find . -name __pycache__ -not -path './pulumi/venv/*' -prune -exec rm -rf {} +

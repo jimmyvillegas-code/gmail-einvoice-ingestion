@@ -1,0 +1,62 @@
+digraph code {
+rankdir=TB; compound=true; fontname=Helvetica;
+node [shape=box, style="rounded,filled", fontname=Helvetica, fontsize=11];
+subgraph "cluster_entrypoints" { label="Entry points"; style="rounded,dashed"; color="#888888";
+"entrypoints" [label="entrypoints", fillcolor="#F4CCCC"];
+}
+subgraph "cluster_container" { label="Composition root"; style="rounded,dashed"; color="#888888";
+"container" [label="container", fillcolor="#F4CCCC"];
+}
+subgraph "cluster_config" { label="Configuration"; style="rounded,dashed"; color="#888888";
+"config" [label="config", fillcolor="#F4CCCC"];
+}
+subgraph "cluster_adapters" { label="Adapters"; style="rounded,dashed"; color="#888888";
+"adapters" [label="adapters", fillcolor="#FCE5CD"];
+}
+subgraph "cluster_repositories" { label="Repositories"; style="rounded,dashed"; color="#888888";
+"repositories" [label="repositories", fillcolor="#FCE5CD"];
+}
+subgraph "cluster_ports" { label="Ports"; style="rounded,dashed"; color="#888888";
+"ports" [label="ports", fillcolor="#D9EAD3"];
+}
+subgraph "cluster_domain" { label="Domain"; style="rounded,dashed"; color="#888888";
+"domain.constants" [label="constants", fillcolor="#CFE2F3"];
+"domain.entities" [label="entities", fillcolor="#CFE2F3"];
+"domain.enums" [label="enums", fillcolor="#CFE2F3"];
+"domain.exceptions" [label="exceptions", fillcolor="#CFE2F3"];
+"domain.services" [label="services", fillcolor="#CFE2F3"];
+"domain.value_objects" [label="value_objects", fillcolor="#CFE2F3"];
+}
+"adapters" -> "domain.constants" [color="#555555"];
+"adapters" -> "domain.entities" [color="#555555"];
+"adapters" -> "domain.enums" [color="#555555"];
+"adapters" -> "domain.exceptions" [color="#555555"];
+"adapters" -> "domain.value_objects" [color="#555555"];
+"config" -> "domain.constants" [color="#555555"];
+"container" -> "adapters" [color="#555555"];
+"container" -> "config" [color="#555555"];
+"container" -> "domain.services" [color="#555555"];
+"container" -> "repositories" [color="#555555"];
+"domain.entities" -> "domain.constants" [color="#555555"];
+"domain.entities" -> "domain.enums" [color="#555555"];
+"domain.entities" -> "domain.exceptions" [color="#555555"];
+"domain.entities" -> "domain.value_objects" [color="#555555"];
+"domain.services" -> "domain.constants" [color="#555555"];
+"domain.services" -> "domain.entities" [color="#555555"];
+"domain.services" -> "domain.enums" [color="#555555"];
+"domain.services" -> "domain.exceptions" [color="#555555"];
+"domain.services" -> "domain.value_objects" [color="#555555"];
+"domain.services" -> "ports" [color="#555555"];
+"domain.value_objects" -> "domain.enums" [color="#555555"];
+"domain.value_objects" -> "domain.exceptions" [color="#555555"];
+"entrypoints" -> "adapters" [color="#555555"];
+"entrypoints" -> "container" [color="#555555"];
+"entrypoints" -> "domain.exceptions" [color="#555555"];
+"entrypoints" -> "domain.services" [color="#555555"];
+"ports" -> "domain.entities" [color="#555555"];
+"ports" -> "domain.value_objects" [color="#555555"];
+"repositories" -> "domain.entities" [color="#555555"];
+"repositories" -> "domain.exceptions" [color="#555555"];
+"repositories" -> "domain.value_objects" [color="#555555"];
+"repositories" -> "ports" [color="#555555"];
+}

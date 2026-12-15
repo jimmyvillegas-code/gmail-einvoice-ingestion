@@ -26,8 +26,11 @@ Desde `prototipo/`, `make` muestra todos los comandos. Los principales:
 | `make gmail-token` | Autoriza Gmail en el navegador (solo lectura) y genera `gmail-credentials.json` a partir de `client_secret.json`; ambos ignorados por Git |
 | `make gmail-secret` | Carga las credenciales OAuth desde `gmail-credentials.json` (ignorado por Git) a Secrets Manager |
 | `make smoke-test` | Sube un correo de prueba y verifica S3, DynamoDB, duplicados y la DLQ de punta a punta |
+| `make demo` | Demo en vivo: ejecuta el Collector, sigue los logs de la Processor y lista las facturas (las nuevas marcadas con `*`) |
+| `make invoices` | Lista las facturas registradas en DynamoDB, sin las de la prueba de humo |
 | `make invoke-collector` | Ejecuta el Collector una vez y muestra cuántos correos guardó |
 | `make schedule-on` / `make schedule-off` | Activa o detiene la ejecución del Collector cada 5 minutos |
+| `make diagrams` | Genera en `docs/diagrams/` el diagrama de capas (desde los imports del código) y el de la infraestructura desplegada (desde el estado de Pulumi); requiere Graphviz |
 | `make logs-collector` / `make logs-processor` | Sigue los logs de cada Lambda en CloudWatch |
 
 ## app/ — DDD y arquitectura hexagonal
